@@ -1,0 +1,118 @@
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import home from "../../assets/dashboard/home.svg";
+import { Link } from "react-router-dom";
+import logo from "../../assets/dashboard/logo.svg";
+import logo2 from "../../assets/dashboard/logo2.svg";
+import collapse from "../../assets/dashboard/collapse.svg";
+import expand from "../../assets/dashboard/expand.svg";
+import market from "../../assets/dashboard/market.svg";
+import reg from "../../assets/dashboard/register.svg";
+import rent from "../../assets/dashboard/rent.svg";
+import history from "../../assets/dashboard/history.svg";
+import settings from "../../assets/dashboard/settings.svg";
+import logout from "../../assets/dashboard/logout.svg";
+import Settings from "./Settings";
+
+const Sidebar = () => {
+  const [isExpanded, setIsExpanded] = useState(true);
+  const [activeTab, setActiveTab] = useState("home");
+
+  const navigate = useNavigate();
+
+  const handleTabClick = (id) => {
+    setActiveTab(id);
+    if (id === 1) {
+      navigate(`/marketplace`);
+    } else if (id === 2) {
+      navigate(`/dashboard/1`);
+    } else if (id === 3) {
+      navigate(`/dashboard/2`);
+    } else if (id === 4) {
+      navigate(`/dashboard/3`);
+    } else if (id === 5) {
+      navigate(`/dashboard/4`);
+    } else if (id === 6) {
+      navigate(`/dashboard/5`);
+    }
+  };
+
+  const handleExpand = () => {
+    setIsExpanded((prev) => !prev);
+  };
+
+  const navItems = [
+    {
+      id: 1,
+      name: "Home",
+      icon: home,
+    },
+    {
+      id: 2,
+      name: "Register a Land",
+      icon: reg,
+    },
+    {
+      id: 3,
+      name: "Rent / Lease",
+      icon: rent,
+    },
+    {
+      id: 4,
+      name: "History",
+      icon: history,
+    },
+    {
+      id: 5,
+      name: "Settings",
+      icon: settings,
+    },
+  ];
+
+  return (
+    <div className=" relative flex flex-col justify-between h-full  ">
+      {isExpanded ? (
+        <Link to="/marketplace">
+          <img src={logo2} alt="" className=" mb-[8.75vh] w-[17.45vw] " />
+        </Link>
+      ) : (
+        <Link to="/marketplace">
+          <img src={logo} alt="" className="mb-[8.75vh] w-[2.08vw] " />
+        </Link>
+      )}
+      <div className="w-full flex flex-col gap-[3.43vh]">
+        {navItems.map((item) => (
+          <div
+            key={item.id}
+            className={`flex items-center gap-[1.0417vw] py-[0.83vh] px-[0.47vw] rounded-sm cursor-pointer ${
+              activeTab === item.id ? "bg-[#009FBD]" : "bg-none"
+            } `}
+            onClick={() => handleTabClick(item.id)}
+          >
+            <img src={item.icon} alt="" />
+            {isExpanded && (
+              <h6 className={`${activeTab ? "text-white" : "text-[#B9B9B9] "}`}>
+                {item.name}
+              </h6>
+            )}
+          </div>
+        ))}
+
+        <img
+          src={isExpanded ? collapse : expand}
+          alt=""
+          className="absolute right-[-22px] top-[10vh] "
+          onClick={handleExpand}
+        />
+      </div>
+      <div
+        className={`flex items-center gap-[1.0417vw] py-[0.83vh] px-[0.47vw] rounded-sm `}
+      >
+        <img src={logout} alt="" />
+        {isExpanded && <h6 className={` text-[#B9B9B9] `}>Logout</h6>}
+      </div>
+    </div>
+  );
+};
+
+export default Sidebar;
