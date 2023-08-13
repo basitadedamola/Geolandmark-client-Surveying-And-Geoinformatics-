@@ -2,7 +2,7 @@ import axios from "axios";
 
 
 const axiosApiInstance = axios.create({
-  baseURL: 'http://137.184.242.35/v1/',
+  baseURL: 'https://api.10xengineering.xyz/v1/',
 });
 
 axiosApiInstance.interceptors.request.use(

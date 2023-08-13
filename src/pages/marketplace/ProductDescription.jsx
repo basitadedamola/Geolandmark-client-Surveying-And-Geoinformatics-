@@ -86,7 +86,7 @@ function ProductDescription({
             <div className=" row-span-6 col-span-2 grid grid-cols-5 grid-rows-6  gap-y-[1.11vh] ">
               <div className=" rounded-[40px]  row-span-5 col-span-5  ">
                 <img
-                  src={`http://137.184.242.35/v1/${singleSelection?.imagePath}`}
+                  src={`https://api.10xengineering.xyz/v1/${singleSelection?.imagePath}`}
                   alt=""
                   className="  h-full w-full object-cover rounded-[40px]"
                 />

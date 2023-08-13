@@ -60,7 +60,7 @@ function Property({
       >
         <div className="h-[46.11vh] w-full bg-[#1B1B1B] rounded-t-[0.625rem] ">
           <img
-            src={`http://137.184.242.35/v1/${imagePath}`}
+            src={`https://api.10xengineering.xyz/v1/${imagePath}`}
             alt=""
             className="w-full h-full rounded-t-[0.625rem] object-cover"
           />
