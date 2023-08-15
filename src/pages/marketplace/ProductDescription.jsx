@@ -60,20 +60,20 @@ function ProductDescription({
   }, [pageId]);
   const url = process.env.API_BASE_URL
 
-  const imageData = [
-    dp1,
-    dp2,
-    dp3,
-    dp4,
-    dp5,
+  // const imageData = [
+  //   dp1,
+  //   dp2,
+  //   dp3,
+  //   dp4,
+  //   dp5,
 
-   ]
+  //  ]
 
-  const getRandomProperties = (array, count) => {
-    const shuffled = [...array].sort(() => 0.5 - Math.random());
-    return shuffled.slice(0, count);
-  };
-  const selectedImage = getRandomProperties(imageData, 1);
+  // const getRandomProperties = (array, count) => {
+  //   const shuffled = [...array].sort(() => 0.5 - Math.random());
+  //   return shuffled.slice(0, count);
+  // };
+  // const selectedImage = getRandomProperties(imageData, 1);
   return (
     <>
       {status == STATE.LOADING && (
@@ -106,7 +106,7 @@ function ProductDescription({
             <div className=" row-span-6 col-span-2 grid grid-cols-5 grid-rows-6  gap-y-[1.11vh] ">
               <div className=" rounded-[40px]  row-span-5 col-span-5  ">
                 <img
-                  src={`${selectedImage}`}
+                  // src={`${selectedImage}`}
                   alt=""
                   className="  h-full w-full object-cover rounded-[40px]"
                 />
