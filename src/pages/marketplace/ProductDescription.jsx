@@ -20,7 +20,16 @@ import { baseMap } from "../../lib/leaflets";
 import { ExtendedBaseMap } from "../../lib/leafletsMapLocator";
 import { ExtendedBaseMaps } from "../../lib/leaflets";
 import { getSingleRegisteredLands } from "../../services/landRegistry";
-
+import dp1 from "../../assets/display/dp1.svg";
+import dp2 from "../../assets/display/dp2.svg";
+import dp3 from "../../assets/display/dp3.svg";
+import dp4 from "../../assets/display/dp4.svg";
+import dp5 from "../../assets/display/dp5.svg";
+import dp6 from "../../assets/display/dp6.svg";
+import dp7 from "../../assets/display/dp7.svg";
+import dp8 from "../../assets/display/dp8.svg";
+import dp9 from "../../assets/display/dp9.svg";
+import dp10 from "../../assets/display/dp10.svg";
 
 function ProductDescription({
   onBackClick,
@@ -54,6 +63,25 @@ function ProductDescription({
     handleSingleSelection(data);
   }, [pageId]);
   const url = process.env.API_BASE_URL
+
+  const imageData = [
+    dp1,
+    dp2,
+    dp3,
+    dp4,
+    dp5,
+    dp6,
+    dp7,
+    dp8,
+    dp9,
+    dp10,
+   ]
+
+  const getRandomProperties = (array, count) => {
+    const shuffled = [...array].sort(() => 0.5 - Math.random());
+    return shuffled.slice(0, count);
+  };
+  const selectedImage = getRandomProperties(imageData, 1);
   return (
     <>
       {status == STATE.LOADING && (
@@ -86,7 +114,7 @@ function ProductDescription({
             <div className=" row-span-6 col-span-2 grid grid-cols-5 grid-rows-6  gap-y-[1.11vh] ">
               <div className=" rounded-[40px]  row-span-5 col-span-5  ">
                 <img
-                  src={`https://api.10xengineering.xyz/v1/${singleSelection?.imagePath}`}
+                  src={`${selectedImage}`}
                   alt=""
                   className="  h-full w-full object-cover rounded-[40px]"
                 />

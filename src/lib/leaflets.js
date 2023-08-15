@@ -335,6 +335,11 @@ export const SingleBaseMap = ({ singleSelection }) => {
     const geographicCoordinate = CartesianToGeographic(cord[0], cord[1]);
     return geographicCoordinate;
   });
+
+  // const area = L.GeometryUtil.geodesicArea(convertedCooordinate );
+
+  // Calculate the area of the polygon defined by the coordinates
+
   console.log(convertedCooordinate, "----===-ff");
 
   const polygonCenter = calculatePolygonCenter(convertedCooordinate);
