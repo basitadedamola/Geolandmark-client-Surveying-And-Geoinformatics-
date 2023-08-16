@@ -20,11 +20,11 @@ import { baseMap } from "../../lib/leaflets";
 import { ExtendedBaseMap } from "../../lib/leafletsMapLocator";
 import { ExtendedBaseMaps } from "../../lib/leaflets";
 import { getSingleRegisteredLands } from "../../services/landRegistry";
-import dp1 from "../../assets/display/dp1.svg";
-import dp2 from "../../assets/display/dp2.svg";
-import dp3 from "../../assets/display/dp3.svg";
-import dp4 from "../../assets/display/dp4.svg";
-import dp5 from "../../assets/display/dp5.svg";
+// import dp1 from "../../assets/display/dp1.svg";
+// import dp2 from "../../assets/display/dp2.svg";
+// import dp3 from "../../assets/display/dp3.svg";
+// import dp4 from "../../assets/display/dp4.svg";
+// import dp5 from "../../assets/display/dp5.svg";
 
 
 function ProductDescription({
