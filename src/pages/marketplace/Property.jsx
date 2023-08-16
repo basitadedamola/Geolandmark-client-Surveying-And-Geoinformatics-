@@ -11,7 +11,7 @@ import { getSingleRegisteredLands } from "../../services/landRegistry";
 // import dp3 from "../../assets/display/dp3.svg";
 // import dp4 from "../../assets/display/dp4.svg";
 // import dp5 from "../../assets/display/dp5.svg";
-i
+
 function Property({
   id,
   address,
