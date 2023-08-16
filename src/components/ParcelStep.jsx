@@ -119,10 +119,10 @@ export const ParcelStep = ({
                   />
                 </div>
                 <div
-                  onClick={activateCartSystem}
+                  // onClick={activateCartSystem}
                   className={`${
                     !isGeo ? "" : "text-zinc-300 text-opacity-40"
-                  } cursor-pointer w-[14.5vw] text-zinc-400 text-base flex flex-col items-center font-bold leading-[0.9vw]`}
+                  } cursor-not-allowed w-[14.5vw] text-zinc-400 text-base flex flex-col items-center font-bold leading-[0.9vw]`}
                 >
                   Geographic Co-ordinates
                   <div

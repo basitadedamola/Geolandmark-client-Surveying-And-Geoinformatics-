@@ -8,7 +8,7 @@ function Hero() {
     <div
       className="w-full h-screen bg-no-repeat bg-cover bg-center relative text-white"
       style={{
-        backgroundImage: `url(${hero})`,
+        backgroundImage: `url('https://i.ibb.co/52Fn489/marketplaceheronew.png')`,
       }}
     >
       {/* <BaseMap /> */}

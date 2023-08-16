@@ -29,7 +29,14 @@ function Prompt() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const userData = location.state.userData;
+    const userObj = {
+    firstName: "",
+    lastName: "",
+    email: "",
+    password: "",
+  };
+
+  const userData = location.state.userData || userObj;
 
   const path = location.pathname;
 
@@ -165,6 +172,7 @@ function Prompt() {
             </div>
             <form onSubmit={handleSignUp}>
               <button
+              disabled
                 type="submit"
                 className={`w-[15.89vw] h-[5.37vh] text-xs mt-2  
                    bg-cyan-600 rounded-lg pt-[6.543vwh]`}

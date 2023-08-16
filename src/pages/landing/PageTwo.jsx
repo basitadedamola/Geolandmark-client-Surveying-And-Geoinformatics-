@@ -5,7 +5,7 @@ import vector from "../../assets/Vector.svg";
 function PageTwo() {
   return (
     <div className="md:py-[15.19vh] py-[9.9vh] bg-black/90 flex items-center justify-center px-[4.17vw]  md:flex-row flex-col gap-[4.53vw] ">
-      <img src={image1} alt="" className="w-[37rem] h-[38rem] " />
+      <img src="https://i.ibb.co/zJcmrGM/phonesection.png" alt="" className="w-[37rem] h-[38rem] " />
       <div className="flex flex-col items-center md:items-end text-center md:text-end">
         <h2 className="text-[#009FBD] font-black md:text-[2rem] text-2xl leading-tight ">
           Why trust GeoLandmark for <br /> accurate Land Registration?

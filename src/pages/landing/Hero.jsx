@@ -9,7 +9,7 @@ function Hero() {
     <div
       className=" h-screen bg-no-repeat bg-cover bg-center relative text-white "
       style={{
-        backgroundImage: `url(${hero})`,
+        backgroundImage: `url('https://i.ibb.co/Gtp4xPN/landingpageheronew.png')`
       }}
     >
       <div className="bg-opacity-70 bg-black w-full h-full px-[4.17vw] pt-[3.52vh]">

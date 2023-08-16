@@ -27,13 +27,13 @@ const Sidebar = () => {
     } else if (id === 2) {
       navigate(`/dashboard/1`);
     } else if (id === 3) {
-      navigate(`/dashboard/2`);
+      navigate(`/dashboard/1`);
     } else if (id === 4) {
-      navigate(`/dashboard/3`);
+      navigate(`/dashboard/1`);
     } else if (id === 5) {
-      navigate(`/dashboard/4`);
+      navigate(`/dashboard/1`);
     } else if (id === 6) {
-      navigate(`/dashboard/5`);
+      navigate(`/dashboard/1`);
     }
   };
 
@@ -46,26 +46,31 @@ const Sidebar = () => {
       id: 1,
       name: "Home",
       icon: home,
+      disable: false,
     },
     {
       id: 2,
       name: "Register a Land",
       icon: reg,
+      disable: false,
     },
     {
       id: 3,
       name: "Rent / Lease",
       icon: rent,
+      disable: false,
     },
     {
       id: 4,
       name: "History",
       icon: history,
+      disable: true,
     },
     {
       id: 5,
       name: "Settings",
       icon: settings,
+      disable: true,
     },
   ];
 
@@ -84,14 +89,19 @@ const Sidebar = () => {
         {navItems.map((item) => (
           <div
             key={item.id}
-            className={`flex items-center gap-[1.0417vw] py-[0.83vh] px-[0.47vw] rounded-sm cursor-pointer ${
+            className={`flex items-center gap-[1.0417vw] py-[0.83vh] px-[0.47vw] rounded-sm ${
               activeTab === item.id ? "bg-[#009FBD]" : "bg-none"
-            } `}
+            }
+            ${item.disable === true ? "cursor-not-allowed" : "cursor-pointer"}
+            `}
             onClick={() => handleTabClick(item.id)}
           >
             <img src={item.icon} alt="" />
             {isExpanded && (
-              <h6 className={`${activeTab ? "text-white" : "text-[#B9B9B9] "}`}>
+              <h6
+                className={`${activeTab ? "text-white" : "text-[#B9B9B9] "}
+              ${item.disable === true ? "cursor-not-allowed" : "cursor-pointer"}`}
+              >
                 {item.name}
               </h6>
             )}

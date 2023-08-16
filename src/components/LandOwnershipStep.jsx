@@ -90,12 +90,13 @@ export const LandOwnerShipStep = ({
 
     try {
       const response = await registerLand(allData);
-      await uploadImages(formData);
+      // await uploadImages(formData);
 
       // await uploadLangistryMedia(filebaseData);
-      toast.success(response.data.message);
       setStatus(STATE.SUCCESS);
       navigate('/marketplace')
+      toast.success(response.data.message);
+
     } catch (err) {
       toast.error(
         err.response?.data?.message || "An Error has occured. Please try again."

@@ -250,7 +250,7 @@ export const OwnerStep = ({ saveOwnerData, ownerCurrentState, nextStep }) => {
                   htmlFor="lotSize"
                   className="mb-1 text-base font-bold text-[#B9B9B9]"
                 >
-                  Minimum Lot Size
+                  Minimum Plot Size
                 </label>
                 <input
                   type="text"
