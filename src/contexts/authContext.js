@@ -3,8 +3,8 @@ import { useState, useContext, createContext, useEffect } from "react";
 const AuthContext = createContext();
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
-  const [token, setToken] = useState(null);
-
+  const [userData, setUserData] = useState(null);
+  const [token, setToken] = useState(null)
    const initUser = async (data) => {
     setUser(data.user);
     setToken(data.auth);
@@ -18,9 +18,6 @@ export const AuthProvider = ({ children }) => {
       })
     );
   };
-
-
-
   function runLogoutTimer(time) {
     setTimeout(() => {
       logout();
@@ -33,7 +30,7 @@ export const AuthProvider = ({ children }) => {
 
     return (
         <AuthContext.Provider
-          value={{initUser ,logout,user,setUser}}
+          value={{initUser ,logout,user,setUser,userData,setUserData}}
         >
           {children}
         </AuthContext.Provider>

@@ -1,10 +1,10 @@
 import axios from "../axios";
 
-export const signup = (userObj) => {
+export const signup = async (userObj) => {
   return axios.post("auth/signup", userObj);
 };
 
-export const signin = (user) => {
+export const signin = async (user) => {
   return axios.post("auth/login", user);
 };
 export const signon = () => {

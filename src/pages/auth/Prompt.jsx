@@ -24,29 +24,18 @@ import { toast } from "react-toastify";
 import { surveyorBranches } from "../../json/specialization";
 import { signup } from "../../services/authService";
 import { Modal } from "../../utils/arrayLists";
+import { useAuth } from "../../contexts/authContext";
 
 function Prompt() {
   const location = useLocation();
   const navigate = useNavigate();
-
-    const userObj = {
-    firstName: "",
-    lastName: "",
-    email: "",
-    password: "",
-  };
-
-  const userData = location.state.userData || userObj;
-
+  const { userData } = useAuth();
   const path = location.pathname;
-
-  const [allPassed, setAllPassed] = useState(false);
   const [status, setStatus] = useState(STATE.IDLE);
   const [canSubmit, setCanSubmit] = useState(false);
   const [specializations, setSpecializations] = useState([]);
   const [isSpec, setisSpec] = useState(false);
-  const [isSurveyor, setIsSurveyor] = useState(true);
-
+  const [isSurveyor, setIsSurveyor] = useState(false);
   const handleSelectSpec = (spec) => {
     setSpecializations(spec);
   };
@@ -54,49 +43,30 @@ function Prompt() {
     setisSpec((prevState) => !prevState);
   };
   const isEmptySpecializations = specializations.length === 0;
-
   const handleSignUp = async (values, methods) => {
     try {
       setStatus(STATE.LOADING);
       const userObj = {
-        ...(isSurveyor
-          ? {}
-          : {
-              ...userData,
-              surconNumber: "",
-              businessName: "",
-              experience: "",
-              address: "",
-              businessContact: "7061774623",
-              specialization: [],
-              role: "agent",
-            }),
-        surconNumber: formik.values.surcon_no,
-        businessName: formik.values.company,
-        experience: formik.values.experience,
-        address: formik.values.address,
-        businessContact: formik.values.contact,
-        specialization: specializations,
+        surconNumber: formik.values.surcon_no || "",
+        businessName: formik.values.company || "",
+        experience: formik.values.experience || "",
+        address: formik.values.address || "",
+        businessContact: formik.values.contact || "",
+        specialization: specializations || "",
         role: "surveyor",
         ...userData,
       };
       const response = await signup(userObj);
       setStatus(STATE.SUCCESS);
+      navigate("/login");
       toast.success(response.data.message);
-      setTimeout(() => {
-        navigate("/login");
-      }, 2000);
     } catch (err) {
-      // if (err.response.status === 409) {
-      //   formik.errors.email = err.response?.data?.message;
-      // } else
       toast.error(
         err.response?.data?.message || "An Error has occured. Please try again."
       );
       setStatus(STATE.ERROR);
     }
   };
-
   const handleSurveyor = () => {
     setIsSurveyor((prevState) => !prevState);
   };
@@ -108,35 +78,42 @@ function Prompt() {
       company: "",
       experience: "",
       address: "",
-      contact: "234",
-      // specializations: specializations,
+      contact: "",
     },
     validationSchema: Yup.object({
-      surcon_no: Yup.string()
-        .min(4, "Minimum of 34.")
-        .max(4, "maximum of 4.")
-        .required("Surcon Number is required."),
-      company: Yup.string()
-        .min(3, "Minimum of 3.")
-        .required("Company Name is required."),
+      surcon_no: Yup.string().required("Surcon Number is required."),
+      company: Yup.string().min(3, "Minimum of 3.").optional(),
       experience: Yup.string()
         .min(1, "Minimum of 1.")
         .max(4, "maximum of 4.")
-        .required("Years of Experience is required."),
-      address: Yup.string()
-        .min(3, "Minimum of 3.")
-        .required("Physical Address is required."),
-      contact: Yup.string()
-        // .matches(/^\d{13}$/, 'Phone number is not valid')
-        .optional("Phone number is required"),
-      // specializations: Yup.array()
-      //   .min(1, "At least one specialization is required.")
-      //   .required("Specializations are required."),
+        .optional(),
+      address: Yup.string().min(3, "Minimum of 6.").optional(),
     }),
     onSubmit: (values, methods) => {
       handleSignUp(values, methods);
     },
   });
+  const handleSingleSignUp = async (e) => {
+    e.preventDefault();
+    try {
+      const user = {
+        ...userData,
+        role: "agent",
+      };
+      const response = await signup(user);
+      if (response) {
+        setStatus(STATE.SUCCESS);
+        navigate("/login");
+        toast.success(response.data.message);
+      }
+    } catch (err) {
+      toast.error(
+        err.response?.data?.message || "An Error has occured. Please try again."
+      );
+      setStatus(STATE.ERROR);
+    }
+  };
+  document.title = "Geolandmark | Prompt";
 
   return (
     <Index path={path}>
@@ -170,12 +147,11 @@ function Prompt() {
               convenience and efficiency of our platform for all your
               land-related needs.
             </div>
-            <form onSubmit={handleSignUp}>
+            <form onSubmit={handleSingleSignUp}>
               <button
-              disabled
                 type="submit"
                 className={`w-[15.89vw] h-[5.37vh] text-xs mt-2  
-                   bg-cyan-600 rounded-lg pt-[6.543vwh]`}
+                   bg-cyan-600 rounded-lg pt-[6.543vwh] cursor-pointer`}
               >
                 {status == STATE.LOADING ? "Creating..." : "Create an Account"}
               </button>
@@ -215,7 +191,7 @@ function Prompt() {
                       id="surcon_no"
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}
-                      placeholder="SURCON No."
+                      placeholder=""
                       type="text"
                       name="surcon_no"
                       className={`py-2 rounded-lg bg-zinc-300 w-[25vw] text-black
@@ -261,7 +237,7 @@ function Prompt() {
                       id="company"
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}
-                      placeholder="Company"
+                      placeholder=""
                       type="text"
                       name="company"
                       className="py-2 rounded-lg bg-zinc-300 w-[25vw] text-black"
@@ -306,7 +282,7 @@ function Prompt() {
                       id="experience"
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}
-                      placeholder="Years of Experience"
+                      placeholder=""
                       type="text"
                       name="experience"
                       className="py-2 rounded-lg bg-zinc-300 w-[25vw] text-black"
@@ -354,7 +330,7 @@ function Prompt() {
                       id="address"
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}
-                      placeholder="Physical Address."
+                      placeholder=""
                       type="text"
                       name="address"
                       className="py-2 rounded-lg bg-zinc-300 w-[25vw] text-black"
@@ -394,17 +370,20 @@ function Prompt() {
                       : "border-[rgba(18,18,18,0.3)]"
                   } `}
                   >
-                    <img src={Contact} alt="" className="w-[1.25vw]" />
+                    <div className="flex items-center gap-2">
+                      <img src={Contact} alt="" className="w-[1.5vw]" />
+                      <h6 className="text-black">(234)</h6>
+                    </div>
                     <input
                       required
                       id="contact"
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}
-                      placeholder="Prefixed Phone Number, i.e starts with 234"
+                      placeholder=""
                       type="text"
                       name="contact"
                       value={formik.values.contact}
-                      className="py-2 rounded-lg bg-zinc-300 w-[25vw] text-black"
+                      className="py-2 rounded-lg bg-zinc-300 w-[23vw] text-black"
                       style={{ outline: "none" }}
                     />
                   </div>

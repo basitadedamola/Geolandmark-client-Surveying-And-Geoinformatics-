@@ -12,41 +12,41 @@ import { STATE } from "../../utils/stateConstants";
 import { containsSpecialChars } from "../../utils";
 import { PasswordCheck } from "../../utils/passwordCheck";
 
-import { useNavigate, useLocation,Link } from "react-router-dom";
+import { useNavigate, useLocation, Link } from "react-router-dom";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 
+import { useAuth } from "../../contexts/authContext";
 
 function AppSignUp() {
   const [showPassword, setShowPassword] = useState(false);
   const [allPassed, setAllPassed] = useState(false);
   const [status, setStatus] = useState(STATE.IDLE);
-  const [canProceed, setCanProceed] = useState(false);
-
   const navigate = useNavigate();
   const location = useLocation();
-
+  const {setUserData,userData} = useAuth()
   const path = location.pathname;
-
   const handleProceed = async () => {
     setStatus(STATE.LOADING);
     const userObj = {
       firstName: formik.values.first_name,
       lastName: formik.values.last_name,
       email: formik.values.email,
+      phone: formik.values.phone,
       password: formik.values.password,
     };
-    navigate("/prompt", { state: { userData: userObj } });
+    setUserData(userObj)
+    navigate("/prompt");
   };
   const formik = useFormik({
     enableReinitialize: true,
     initialValues: {
-      first_name: "",
-      last_name: "",
-      phone: "",
-      email: "",
-      phone: "234",
-      password: "",
+      first_name: userData?.firstName || "",
+      last_name: userData?.lastName || "",
+      phone: userData?.phone ||  "",
+      email: userData?.email || "",
+      phone: userData?.phone || "",
+      password: userData?.password || "",
     },
     validationSchema: Yup.object({
       email: Yup.string()
@@ -59,8 +59,8 @@ function AppSignUp() {
         .min(3, "Minimum of 3.")
         .required("Lastname is required."),
       phone: Yup.string()
-      .matches(/^\d{13}$/, 'Phone number is not valid')
-      .required('Phone number is required'),
+        .matches(/^\d{10}$/, "Phone number is not valid")
+        .required("Phone number is required"),
     }),
     onSubmit: () => {
       handleProceed();
@@ -125,10 +125,11 @@ function AppSignUp() {
                     id="first_name"
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
-                    placeholder="First Name"
+                    placeholder=""
                     type="text"
                     name="first_name"
-                    className={`py-2 rounded-lg bg-zinc-300 w-[25vw] text-black
+                    value={formik.values.first_name}
+                    className={`rounded-lg bg-zinc-300 w-[25vw] text-black
                 `}
                     style={{ outline: "none" }}
                   />
@@ -171,10 +172,11 @@ function AppSignUp() {
                     id="last_name"
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
-                    placeholder="First Name"
+                    placeholder=""
                     type="text"
                     name="last_name"
-                    className="py-2 rounded-lg bg-zinc-300 w-[25vw] text-black"
+                    value={formik.values.last_name}
+                    className="rounded-lg bg-zinc-300 w-[25vw] text-black"
                     style={{ outline: "none" }}
                   />
                 </div>
@@ -224,10 +226,11 @@ function AppSignUp() {
                       }
                     }}
                     onBlur={formik.handleBlur}
-                    placeholder="E-mail Address"
+                    placeholder=""
                     type="email"
                     name="email"
-                    className="py-2 rounded-lg bg-zinc-300 w-[25vw] text-black"
+                    value={formik.values.email}
+                    className="rounded-lg bg-zinc-300 w-[25vw] text-black"
                     style={{ outline: "none" }}
                   />
                 </div>
@@ -267,30 +270,34 @@ function AppSignUp() {
                       : "border-[rgba(18,18,18,0.3)]"
                   } `}
                 >
-                  <img src={Call} alt="" className="w-[1.25vw] " />
+                  <div className="flex items-center gap-2">
+                    <img src={Call} alt="" className="w-[1.5vw] " />
+                    <h6 className="text-black">(234)</h6>
+                  </div>
+
                   <input
-                    id="email-address"
+                    id="phone"
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
-                    placeholder="Prefixed Phone Number, i.e starts with 234"
+                    placeholder=""
                     type="text"
                     name="phone"
                     value={formik.values.phone}
-                    className="py-2 rounded-lg bg-zinc-300 w-[25vw] text-black"
+                    className="rounded-lg bg-zinc-300 w-[23vw] py-2 text-black"
                     style={{ outline: "none" }}
                   />
                 </div>
                 <div
-                    className={`${
-                      formik.touched.phone && formik.errors.phone
-                        ? "inline-block text-red-600"
-                        : "hidden"
-                    } app_form-error`}
-                  >
-                    {formik.touched.phone&&
-                      formik.errors.phone &&
-                      formik.errors.phone}
-                  </div>
+                  className={`${
+                    formik.touched.phone && formik.errors.phone
+                      ? "inline-block text-red-600"
+                      : "hidden"
+                  } app_form-error`}
+                >
+                  {formik.touched.phone &&
+                    formik.errors.phone &&
+                    formik.errors.phone}
+                </div>
               </div>
 
               <div className="relative flex flex-col w-[28.176vw]">
@@ -319,10 +326,11 @@ function AppSignUp() {
                     id="password"
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
-                    placeholder="Password."
+                    placeholder=""
+                    value={formik.values.password}
                     type={showPassword ? "text" : "password"}
                     name="password"
-                    className="py-2 rounded-lg bg-zinc-300 w-[23vw] text-black"
+                    className="rounded-lg bg-zinc-300 w-[23vw] text-black"
                     style={{ outline: "none" }}
                   />
                   <button
@@ -366,10 +374,10 @@ function AppSignUp() {
                     required
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
-                    placeholder="Confirm Password."
+                    placeholder=""
                     type={showPassword ? "text" : "password"}
                     name="confirmPassword"
-                    className="py-2 rounded-lg bg-zinc-300 w-[23vw] text-black"
+                    className="rounded-lg bg-zinc-300 w-[23vw] text-black"
                     style={{ outline: "none" }}
                     id="confirmPassword"
                   />
@@ -417,7 +425,7 @@ function AppSignUp() {
         </form>
 
         <div className="mt-2">
-        <Link to="/login">
+          <Link to="/login">
             <span className="text-zinc-400 text-base font-medium leading-snug">
               Already have an account?
             </span>

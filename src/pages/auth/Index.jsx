@@ -1,8 +1,7 @@
 import React from "react";
 import Back from "../../assets/Back.svg";
 import { useNavigate } from "react-router-dom";
-import { ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+
 
 
 
@@ -31,7 +30,6 @@ function Index({ children,path }) {
           {children}
         </div>
       </div>
-      <ToastContainer />
     </div>
   );
 }
