@@ -6,11 +6,7 @@ import { useNavigate } from "react-router-dom";
 import { useProperty } from "../../contexts/propertyContext";
 import { IdentityStore } from "aws-sdk";
 import { getSingleRegisteredLands } from "../../services/landRegistry";
-// import dp1 from "../../assets/display/dp1.svg";
-// import dp2 from "../../assets/display/dp2.svg";
-// import dp3 from "../../assets/display/dp3.svg";
-// import dp4 from "../../assets/display/dp4.svg";
-// import dp5 from "../../assets/display/dp5.svg";
+
 
 function Property({
   id,

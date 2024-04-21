@@ -64,9 +64,6 @@ export const OwnerStep = ({ saveOwnerData, ownerCurrentState, nextStep }) => {
       nextStep();
     }
   };
-  
-  console.log(ownerCurrentState,"this")
-
 
   useEffect(() => {}, [ownerCurrentState]);
 
