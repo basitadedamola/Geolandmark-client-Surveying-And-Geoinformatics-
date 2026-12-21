@@ -1,0 +1,274 @@
+@import 'tailwindcss';
+@import 'leaflet/dist/leaflet.css';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
+
+  /* Brand teal from the GeoLandmark logo (#009FBD). */
+  --color-brand-50: #e6f8fb;
+  --color-brand-100: #c2eef5;
+  --color-brand-200: #8adeec;
+  --color-brand-300: #45c8de;
+  --color-brand-400: #14b2cc;
+  --color-brand-500: #009fbd;
+  --color-brand-600: #00809a;
+  --color-brand-700: #05677c;
+  --color-brand-800: #0b5263;
+  --color-brand-900: #0d4453;
+
+  /* Brand purple from the logo (#865DFF). */
+  --color-accent-50: #f4f0ff;
+  --color-accent-100: #e9e1ff;
+  --color-accent-200: #d4c5ff;
+  --color-accent-300: #b69cff;
+  --color-accent-400: #9d78ff;
+  --color-accent-500: #865dff;
+  --color-accent-600: #6f3ff0;
+  --color-accent-700: #5c30cc;
+
+  /* Original ink and neutral greys. */
+  --color-ink: #1b1b1b;
+  --color-line: #e4e6ea;
+  --color-line-strong: #b9b9b9;
+  --color-muted: #6a6a6a;
+  --color-canvas: #f6f7f9;
+
+  --color-verified: #16a34a;
+  --color-pending: #d97706;
+  --color-disputed: #dc2626;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply bg-canvas font-sans text-ink;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+}
+
+/* Reusable component classes. @utility lets them be combined with @apply. */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-brand-500 text-white hover:bg-brand-600;
+}
+@utility btn-accent {
+  @apply btn bg-accent-500 text-white hover:bg-accent-600;
+}
+@utility btn-dark {
+  @apply btn bg-ink text-white hover:bg-black;
+}
+@utility btn-outline {
+  @apply btn border border-line bg-white text-ink hover:border-line-strong hover:bg-canvas;
+}
+@utility btn-ghost {
+  @apply btn text-muted hover:bg-canvas hover:text-ink;
+}
+@utility btn-danger {
+  @apply btn bg-disputed text-white hover:bg-red-700;
+}
+@utility card {
+  @apply rounded-2xl border border-line bg-white;
+}
+@utility input {
+  @apply w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm text-ink placeholder:text-line-strong focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 focus:outline-none aria-[invalid=true]:border-disputed;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-ink;
+}
+@utility eyebrow {
+  @apply font-mono text-[11px] font-medium tracking-[0.14em] text-brand-600 uppercase;
+}
+
+/* Leaflet adjustments to match the interface. */
+.leaflet-container {
+  @apply font-sans;
+  background: #eef1f4;
+}
+.leaflet-control-zoom a {
+  @apply text-ink;
+}
+.leaflet-control-attribution {
+  @apply text-[10px];
+}
+.vertex-handle {
+  @apply rounded-full border-2 border-white bg-accent-500 shadow;
+}
+.vertex-handle-first {
+  @apply bg-brand-500;
+}
+
+/* Dark theme keeps GeoLandmark's teal and purple while softening surfaces. */
+.dark {
+  color-scheme: dark;
+  --color-ink: #edf2f5;
+  --color-line: #303a43;
+  --color-line-strong: #63717c;
+  --color-muted: #aab6bf;
+  --color-canvas: #11171c;
+  --color-brand-50: #12323b;
+  --color-brand-100: #1b4652;
+  --color-brand-200: #28616d;
+  --color-brand-300: #5bc7d7;
+  --color-brand-400: #48bfd1;
+  --color-brand-500: #19a9c2;
+  --color-brand-600: #42bfd1;
+  --color-brand-700: #79d5e2;
+  --color-brand-800: #a4e4ec;
+  --color-accent-50: #2a2140;
+  --color-accent-100: #3b2c5d;
+  --color-accent-600: #a88aff;
+  --color-accent-700: #c5b3ff;
+  --color-verified: #166534;
+  --color-pending: #92400e;
+  --color-disputed: #991b1b;
+  --color-green-50: #10281c;
+  --color-green-600: #4ade80;
+  --color-green-700: #86efac;
+  --color-green-800: #bbf7d0;
+  --color-green-900: #dcfce7;
+  --color-amber-50: #30230d;
+  --color-amber-600: #fbbf24;
+  --color-amber-700: #fcd34d;
+  --color-amber-800: #fde68a;
+  --color-amber-900: #fef3c7;
+  --color-red-50: #321718;
+  --color-red-600: #f87171;
+  --color-red-700: #fca5a5;
+  --color-red-800: #fecaca;
+  --color-red-900: #fee2e2;
+}
+
+.dark body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+.dark .bg-white {
+  background-color: #1b232a;
+}
+
+.dark .card {
+  background-color: #1b232a;
+}
+
+.dark [class~='bg-white/90'] {
+  background-color: rgb(27 35 42 / 90%);
+}
+
+.dark [class~='bg-white/95'] {
+  background-color: rgb(27 35 42 / 95%);
+}
+
+.dark .bg-ink {
+  background-color: #10161b;
+}
+
+.dark .bg-ink\/40 {
+  background-color: rgb(0 0 0 / 60%);
+}
+
+.dark .btn-dark {
+  background-color: #e6edf1;
+  color: #172027;
+}
+
+.dark .btn-outline {
+  border-color: #46545f;
+  background-color: #242e36;
+  color: #edf2f5;
+}
+
+.dark .btn-outline:hover:not(:disabled) {
+  border-color: #71818d;
+  background-color: #303d47;
+}
+
+.dark .btn-ghost:hover:not(:disabled) {
+  background-color: #29343d;
+  color: #f4f7f9;
+}
+
+.dark .input {
+  border-color: #46545f;
+  background-color: #182127;
+  color: #edf2f5;
+}
+
+.dark .input::placeholder {
+  color: #8796a1;
+}
+
+.dark .input:focus {
+  border-color: #42bfd1;
+}
+
+.dark select.input option {
+  background-color: #182127;
+  color: #edf2f5;
+}
+
+.dark [role='group'] button[aria-pressed='true'] {
+  background-color: #394852;
+  color: #f4f7f9;
+}
+
+.dark .btn-primary:hover:not(:disabled),
+.dark .btn-accent:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+
+.dark .leaflet-control-layers,
+.dark .leaflet-bar a,
+.dark .leaflet-popup-content-wrapper,
+.dark .leaflet-popup-tip {
+  background: #1b232a;
+  color: #edf2f5;
+  border-color: #303a43;
+}
+
+.dark .leaflet-control-layers-separator {
+  border-top-color: #303a43;
+}
+
+.dark .leaflet-control-attribution {
+  background: rgb(27 35 42 / 85%);
+  color: #c7d0d6;
+}
+
+.dark .leaflet-control-attribution a {
+  color: #79d5e2;
+}
+
+.dark .map-street-tile {
+  filter: invert(0.88) hue-rotate(180deg) brightness(0.88) contrast(0.9);
+}
+
+.geo-landmark-map-icon {
+  border: 0;
+  background: transparent;
+}
+
+.geo-landmark-map-icon > span {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 55%));
+}
+
+.geo-landmark-map-icon img {
+  display: block;
+  width: 19px;
+  height: 23px;
+}
