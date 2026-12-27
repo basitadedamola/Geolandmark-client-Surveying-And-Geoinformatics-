@@ -134,10 +134,12 @@ export function LoginPage() {
       )}
       {import.meta.env.DEV && (
         <div className="mt-8 rounded-xl border border-dashed border-line-strong p-4 text-xs text-muted">
-          <p className="font-semibold text-ink">Local sample accounts</p>
+          <p className="font-semibold text-ink">Development-only testing accounts</p>
+          <p className="mt-1">These accounts make local testing easier. Production sign-in uses production accounts.</p>
           <p className="mt-1 font-mono">admin@geolandmark.local</p>
           <p className="font-mono">adedamolabasit09@gmail.com</p>
-          <p className="mt-1">Password: <span className="font-mono">GeoLandmark2023</span></p>
+          <p className="font-mono">survabiri@geolandmark.local</p>
+          <p className="mt-1">Password: <span className="font-mono">Geolandmark!</span></p>
         </div>
       )}
     </AuthShell>
